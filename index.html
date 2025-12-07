@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>PSI Potential Meter 2</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- 音設定画面 -->
+    <div id="soundSettingScreen" class="screen">
+        <div class="container">
+            <h1>PSI POTENTIAL METER Ⅱ</h1>
+            <p class="subtitle">★コントローラーは"想い"★</p>
+            
+            <div class="sound-options">
+                <label class="radio-option">
+                    <input type="radio" name="sound" value="on" checked>
+                    <span>音は出してよい</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="sound" value="off">
+                    <span>音はすべて出さない</span>
+                </label>
+            </div>
+            
+            <button class="btn-primary" onclick="goToMainMenu()">次へ</button>
+        </div>
+    </div>
+
+    <!-- メインメニュー画面 -->
+    <div id="mainMenuScreen" class="screen hidden">
+        <div class="container">
+            <h1>PSI POTENTIAL METER Ⅱ</h1>
+            <p class="subtitle">★コントローラーは"想い"★</p>
+            
+            <div class="menu-list">
+                <button class="menu-item" onclick="goToPKGameMenu()">
+                    <span class="menu-label">A</span>
+                    <span class="menu-text">PKゲーム</span>
+                </button>
+                <button class="menu-item disabled" disabled>
+                    <span class="menu-label">B</span>
+                    <span class="menu-text">ESPゲーム</span>
+                    <span class="coming-soon">（準備中）</span>
+                </button>
+                <button class="menu-item disabled" disabled>
+                    <span class="menu-label">C</span>
+                    <span class="menu-text">ロト、ナンバーズ</span>
+                    <span class="coming-soon">（準備中）</span>
+                </button>
+                <button class="menu-item disabled" disabled>
+                    <span class="menu-label">D</span>
+                    <span class="menu-text">占い</span>
+                    <span class="coming-soon">（準備中）</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PKゲーム選択画面 -->
+    <div id="pkGameMenuScreen" class="screen hidden">
+        <div class="container">
+            <h2>PKゲーム</h2>
+            <button class="btn-back" onclick="goToMainMenu()">← 戻る</button>
+            
+            <div class="menu-list">
+                <button class="menu-item" onclick="startGame('greenRedLight')">
+                    <span class="menu-number">1</span>
+                    <span class="menu-text">緑と赤のライト 選択点灯</span>
+                </button>
+                <button class="menu-item disabled" disabled>
+                    <span class="menu-number">2</span>
+                    <span class="menu-text">光の進路コントロール</span>
+                    <span class="coming-soon">（準備中）</span>
+                </button>
+                <button class="menu-item disabled" disabled>
+                    <span class="menu-number">3</span>
+                    <span class="menu-text">落下物得点ボックス</span>
+                    <span class="coming-soon">（準備中）</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ゲーム画面：緑と赤のライト 選択点灯 -->
+    <div id="gameScreen" class="screen hidden">
+        <div class="container">
+            <h3 id="gameTitle">緑と赤のライト 選択点灯</h3>
+            <button class="btn-back" onclick="goToPKGameMenu()">← 戻る</button>
+            
+            <!-- 色選択 -->
+            <div id="colorSelection" class="color-selection">
+                <p>どちらの色を点灯させたいですか？</p>
+                <div class="color-buttons">
+                    <button class="color-btn green-btn active" onclick="selectColor('green')">
+                        緑
+                    </button>
+                    <button class="color-btn red-btn" onclick="selectColor('red')">
+                        赤
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 測定準備 -->
+            <div id="measurementReady" class="measurement-section hidden">
+                <p class="instruction">準備ができたらボタンを押してください</p>
+                <button class="btn-measure" onclick="requestSensorPermission()">
+                    測定開始
+                </button>
+            </div>
+            
+            <!-- 測定中 -->
+            <div id="measuring" class="measurement-section hidden">
+                <p class="instruction">選んだ色を念じてください...</p>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <p class="timer" id="timer">2.0秒</p>
+            </div>
+            
+            <!-- 結果表示 -->
+            <div id="result" class="measurement-section hidden">
+                <div class="result-circle" id="resultCircle"></div>
+                <p class="result-text" id="resultText"></p>
+                <button class="btn-retry" onclick="retry()">もう一度</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- エラー画面 -->
+    <div id="errorScreen" class="screen hidden">
+        <div class="container">
+            <h2>⚠️ センサーが利用できません</h2>
+            <p class="error-message">
+                このデバイスでは磁場センサーが利用できないか、<br>
+                センサーへのアクセスが拒否されました。
+            </p>
+            <p class="error-hint">
+                iOSの場合：設定 → Safari → モーションと画面の向きのアクセス を有効にしてください
+            </p>
+            <button class="btn-primary" onclick="location.reload()">再試行</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
